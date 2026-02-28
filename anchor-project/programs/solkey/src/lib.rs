@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
 
-declare_id!("SoLKeyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX");
+declare_id!("J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM");
 // ⬆️ GANTI dengan output dari: solana-keygen pubkey target/deploy/solkey-keypair.json
 
 #[program]

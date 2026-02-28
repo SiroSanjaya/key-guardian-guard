@@ -5,7 +5,7 @@ seeds = false
 skip-lint = false
 
 [programs.devnet]
-solkey = "SoLKeyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+solkey = "J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM"
 # ⬆️ GANTI setelah anchor build:
 # solana-keygen pubkey target/deploy/solkey-keypair.json
 

@@ -6,7 +6,7 @@ export const connection = new Connection(ENDPOINT, "confirmed");
 
 // Replace with your deployed program ID
 export const PROGRAM_ID = new PublicKey(
-  "SoLKeyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+  "J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM"
 );
 
 export const EXPLORER_URL = "https://explorer.solana.com";
