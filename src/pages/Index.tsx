@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { SideNav, sections } from "@/components/SideNav";
 import Section01 from "@/components/sections/Section01";
 import Section02 from "@/components/sections/Section02";
@@ -53,12 +54,20 @@ const Index = () => {
             A production-grade system that replaces Web2 backend API authentication infrastructure with trustless, 
             transparent, on-chain Rust programs on Solana. Rate limiting, permissions, revocation — all verifiable.
           </p>
-          <div className="flex gap-4 mt-6 font-mono text-xs text-muted-foreground">
-            <span>10 sections</span>
-            <span className="text-border">•</span>
-            <span>~300 bytes total account rent</span>
-            <span className="text-border">•</span>
-            <span>6 instructions</span>
+          <div className="flex items-center gap-4 mt-6">
+            <Link
+              to="/demo"
+              className="px-6 py-2.5 rounded-md bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity"
+            >
+              🚀 Try Interactive Demo
+            </Link>
+            <div className="font-mono text-xs text-muted-foreground flex gap-4">
+              <span>10 sections</span>
+              <span className="text-border">•</span>
+              <span>~300 bytes total account rent</span>
+              <span className="text-border">•</span>
+              <span>6 instructions</span>
+            </div>
           </div>
           <div className="section-divider mt-10" />
         </header>
