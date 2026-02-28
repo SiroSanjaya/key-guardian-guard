@@ -1,0 +1,97 @@
+import { useState } from "react";
+import { useWallet } from "@solana/wallet-adapter-react";
+import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
+import { Link } from "react-router-dom";
+import RegisterDeveloper from "@/components/demo/RegisterDeveloper";
+import CreateApiKey from "@/components/demo/CreateApiKey";
+import TrackUsage from "@/components/demo/TrackUsage";
+import RevokeKey from "@/components/demo/RevokeKey";
+import TxHistory, { TxRecord } from "@/components/demo/TxHistory";
+import { NETWORK } from "@/lib/solana-config";
+
+const Demo = () => {
+  const { publicKey, connected } = useWallet();
+  const [transactions, setTransactions] = useState<TxRecord[]>([]);
+
+  const addTx = (tx: TxRecord) => {
+    setTransactions((prev) => [tx, ...prev]);
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+        <div className="max-w-5xl mx-auto px-6 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Link to="/" className="font-heading font-bold text-lg gradient-text hover:opacity-80 transition-opacity">
+              SolKey
+            </Link>
+            <span className="font-mono text-xs bg-primary/15 text-primary px-2 py-0.5 rounded-full">{NETWORK}</span>
+            <span className="font-mono text-xs text-muted-foreground">Interactive Client</span>
+          </div>
+          <WalletMultiButton className="!bg-primary !text-primary-foreground !rounded-md !font-semibold !text-sm !h-9" />
+        </div>
+      </header>
+
+      <main className="max-w-5xl mx-auto px-6 py-10">
+        {/* Hero */}
+        <div className="mb-10">
+          <h1 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-2">
+            <span className="gradient-text-accent">Live Demo</span> — Devnet Client
+          </h1>
+          <p className="text-muted-foreground max-w-2xl">
+            Connect your Phantom or Solflare wallet to interact with the SolKey program deployed on Devnet. 
+            Every action creates a real on-chain transaction.
+          </p>
+        </div>
+
+        {!connected ? (
+          <div className="rounded-lg border border-border bg-card p-12 text-center">
+            <p className="text-2xl mb-3">🔌</p>
+            <h2 className="font-heading font-semibold text-xl text-foreground mb-2">Connect Your Wallet</h2>
+            <p className="text-muted-foreground text-sm mb-6">
+              Connect a Solana wallet with Devnet SOL to start interacting with the on-chain program.
+            </p>
+            <WalletMultiButton className="!bg-primary !text-primary-foreground !rounded-md !font-semibold !mx-auto" />
+            <p className="text-xs text-muted-foreground mt-4 font-mono">
+              Need Devnet SOL? → <a href="https://faucet.solana.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">faucet.solana.com</a>
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Wallet Info */}
+            <div className="rounded-lg border border-primary/20 bg-card p-4 mb-8 flex items-center justify-between">
+              <div>
+                <p className="text-xs text-muted-foreground">Connected Wallet</p>
+                <p className="font-mono text-sm text-foreground">
+                  {publicKey?.toBase58().slice(0, 8)}...{publicKey?.toBase58().slice(-8)}
+                </p>
+              </div>
+              <span className="flex items-center gap-2 text-xs text-primary font-mono">
+                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                Live on Devnet
+              </span>
+            </div>
+
+            {/* Action Grid */}
+            <div className="grid md:grid-cols-2 gap-6 mb-10">
+              <RegisterDeveloper onTx={addTx} />
+              <CreateApiKey onTx={addTx} />
+              <TrackUsage onTx={addTx} />
+              <RevokeKey onTx={addTx} />
+            </div>
+
+            {/* Transaction History */}
+            <TxHistory transactions={transactions} />
+          </>
+        )}
+      </main>
+
+      <footer className="text-center py-8 text-muted-foreground text-xs font-mono border-t border-border">
+        <p>SolKey Interactive Client — All transactions on Solana Devnet</p>
+      </footer>
+    </div>
+  );
+};
+
+export default Demo;
