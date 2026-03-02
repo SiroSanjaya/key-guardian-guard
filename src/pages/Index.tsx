@@ -57,7 +57,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <SideNav activeSection={activeSection} />
 
-      <main className="lg:ml-64 max-w-4xl mx-auto px-6 py-12">
+      <main className="lg:ml-64 max-w-4xl mx-auto px-4 sm:px-6 pt-20 lg:pt-12 pb-12">
         {/* Hero */}
         <motion.header
           className="mb-16"
@@ -65,7 +65,7 @@ const Index = () => {
           initial="hidden"
           animate="visible"
         >
-          <motion.div variants={fadeUp} className="flex items-center gap-3 mb-4">
+          <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-2 sm:gap-3 mb-4">
             {["Solana Hackathon", "Anchor Framework", "Devnet Live"].map((label, i) => {
               const colors = ["bg-primary/15 text-primary", "bg-accent/15 text-accent", "bg-destructive/15 text-destructive"];
               return (
@@ -101,7 +101,7 @@ const Index = () => {
             <div className="px-4 py-3 border-b border-border bg-muted/30">
               <h3 className="font-heading font-semibold text-sm text-foreground">⚡ Why On-Chain? — Web2 vs SolKey</h3>
             </div>
-            <div className="grid grid-cols-3 text-xs font-mono">
+            <div className="grid grid-cols-3 text-[10px] sm:text-xs font-mono overflow-x-auto">
               <div className="px-4 py-2.5 border-b border-border text-muted-foreground font-semibold">Feature</div>
               <div className="px-4 py-2.5 border-b border-l border-border text-destructive/80 font-semibold">Web2 (Traditional)</div>
               <div className="px-4 py-2.5 border-b border-l border-border text-primary font-semibold">SolKey (On-Chain)</div>
@@ -131,10 +131,10 @@ const Index = () => {
             </div>
           </motion.div>
 
-          <motion.div variants={fadeUp} className="flex items-center gap-4">
+          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
             <Link
               to="/demo"
-              className="px-6 py-2.5 rounded-md bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity"
+              className="px-6 py-2.5 rounded-md bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity text-center"
             >
               🚀 Try Interactive Demo
             </Link>
@@ -142,12 +142,12 @@ const Index = () => {
               href={`https://explorer.solana.com/address/J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM?cluster=devnet`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-2.5 rounded-md border border-primary/30 text-primary font-semibold text-sm hover:bg-primary/10 transition-colors"
+              className="px-6 py-2.5 rounded-md border border-primary/30 text-primary font-semibold text-sm hover:bg-primary/10 transition-colors text-center"
             >
               🔍 View Program on Explorer
             </a>
           </motion.div>
-          <motion.div variants={fadeUp} className="font-mono text-xs text-muted-foreground flex gap-4 mt-4">
+          <motion.div variants={fadeUp} className="font-mono text-[10px] sm:text-xs text-muted-foreground flex flex-wrap gap-2 sm:gap-4 mt-4">
             <span>11 sections</span>
             <span className="text-border">•</span>
             <span>~300 bytes total account rent</span>
