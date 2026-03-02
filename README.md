@@ -1,73 +1,133 @@
-# Welcome to your Lovable project
+# SolKey — On-Chain API Key Management for Solana
 
-## Project info
+> Decentralized API key lifecycle management built on Solana using the Anchor framework. Create, track, rate-limit, and revoke API keys — all trustlessly on-chain.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+🌐 **Live Demo:** [soldevkey.lovable.app](https://soldevkey.lovable.app)  
+📄 **Anchor Program Docs:** [anchor-project/README.md](./anchor-project/README.md)
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## Overview
 
-**Use Lovable**
+SolKey reimagines traditional API key management (typically handled by centralized backends + Redis/PostgreSQL) as a fully on-chain system on Solana. Every key, permission, rate limit, and usage metric is stored in Program Derived Accounts (PDAs), making the entire lifecycle **verifiable, trustless, and censorship-resistant**.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+### Key Features
 
-Changes made via Lovable will be committed automatically to this repo.
+- 🔑 **On-chain API key creation** with SHA-256 hashed storage
+- 🔒 **Permission bitfields** — READ, WRITE, DELETE, ADMIN, TRANSFER
+- ⏱️ **Slot-based rate limiting** — trustless enforcement without oracles
+- 📊 **Usage tracking** — per-key request counts with sliding windows
+- ❌ **Revocation** — permanent, immutable key disabling
+- 🧩 **PDA-based architecture** — deterministic, collision-free account derivation
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Architecture
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+```
+Wallet (Signer)
+  └── Developer Account (PDA)
+        ├── API Key Account #0 (PDA)
+        │     └── Usage Tracker (PDA)
+        ├── API Key Account #1 (PDA)
+        │     └── Usage Tracker (PDA)
+        └── API Key Account #N ...
+```
 
-Follow these steps:
+### Lifecycle State Machine
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+```
+CREATE → ACTIVE → USAGE TRACK → RATE LIMIT (cooldown) → REVOKED
+                      ↓                ↓
+                   ACTIVE ←──── (after cooldown)
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### PDA Derivations
 
-# Step 3: Install the necessary dependencies.
-npm i
+| Account       | Seeds                                       |
+|---------------|---------------------------------------------|
+| Developer     | `"developer"` + `wallet_pubkey`             |
+| API Key       | `"api_key"` + `developer_pda` + `key_index` |
+| Usage Tracker | `"usage"` + `api_key_pda`                   |
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+---
+
+## Project Structure
+
+```
+├── anchor-project/          # Solana Anchor program (Rust)
+│   └── programs/solkey/src/
+│       ├── lib.rs           # Program entry point
+│       ├── state.rs         # Account structs & enums
+│       ├── errors.rs        # Custom error codes
+│       └── instructions/    # All instruction handlers
+│
+├── src/                     # Frontend (React + Vite + Tailwind)
+│   ├── pages/
+│   │   ├── Index.tsx        # Blueprint documentation
+│   │   └── Demo.tsx         # Interactive demo (connect wallet)
+│   ├── components/
+│   │   ├── sections/        # Blueprint content sections
+│   │   └── demo/            # Demo UI components
+│   └── lib/
+│       └── solana-config.ts # Program ID & cluster config
+```
+
+---
+
+## Quick Start
+
+### Frontend (already deployed)
+
+Visit [soldevkey.lovable.app](https://soldevkey.lovable.app) — no setup needed.
+
+Or run locally:
+
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Anchor Program (deploy from local)
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+cd anchor-project
+solana config set --url devnet
+solana airdrop 2
+anchor build
+anchor deploy --provider.cluster devnet
+anchor test --skip-deploy
+```
 
-**Use GitHub Codespaces**
+> After deploying, update the Program ID in `src/lib/solana-config.ts` to match your deployed program.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+See [anchor-project/README.md](./anchor-project/README.md) for full program documentation.
 
-## What technologies are used for this project?
+---
 
-This project is built with:
+## Tech Stack
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+| Layer    | Technology                                      |
+|----------|--------------------------------------------------|
+| Blockchain | Solana (Devnet), Anchor Framework             |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui |
+| Wallet   | Solana Wallet Adapter (Phantom, Solflare, etc.)  |
+| Hashing  | SHA-256 (js-sha256)                              |
 
-## How can I deploy this project?
+---
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Program Instructions
 
-## Can I connect a custom domain to my Lovable project?
+| Instruction            | Description                              |
+|------------------------|------------------------------------------|
+| `initialize_developer` | Register developer PDA                   |
+| `create_api_key`       | Create API key with perms & rate limits  |
+| `track_usage`          | Record usage, enforce rate limits        |
+| `update_permissions`   | Update permission bitfield on active key |
+| `revoke_api_key`       | Permanently disable an API key           |
 
-Yes, you can!
+---
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## License
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+MIT
