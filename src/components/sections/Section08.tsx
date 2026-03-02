@@ -1,5 +1,8 @@
 import BlueprintSection from "@/components/BlueprintSection";
 import CodeBlock from "@/components/CodeBlock";
+import { InfoCard } from "@/components/BlueprintParts";
+
+const PROGRAM_ID = "J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM";
 
 const Section08 = () => (
   <BlueprintSection id="deploy" number="08" title="Deployment Flow (Devnet)">
@@ -29,24 +32,60 @@ solana address -k target/deploy/solkey-keypair.json
 anchor deploy --provider.cluster devnet
 
 # Verify deployment
-solana program show <PROGRAM_ID>`} />
+solana program show ${PROGRAM_ID}`} />
 
-    <h3 className="font-heading font-semibold text-lg text-foreground mt-6">3. Initialize & Test</h3>
+    <h3 className="font-heading font-semibold text-lg text-foreground mt-6">3. Run Tests & Generate TX Links</h3>
     <CodeBlock language="bash" title="Run Tests Against Devnet" code={`# Run full test suite against Devnet
 anchor test --provider.cluster devnet
+
+# Test output logs TX signatures for each instruction:
+# Register TX: 5Uj...xyz  → view at explorer.solana.com/tx/5Uj...xyz?cluster=devnet
+# Create Key TX: 3Ka...abc
+# Track Usage TX: 2Rm...def
+# Update Perms TX: 4Wn...ghi
+# Revoke TX: 1Ls...jkl
 
 # Or run specific test
 anchor test --provider.cluster devnet -- --grep "Creates an API key"`} />
 
-    <h3 className="font-heading font-semibold text-lg text-foreground mt-6">4. Generate Explorer Links</h3>
-    <CodeBlock language="bash" title="Devnet Transaction Links" code={`# After any transaction, get the signature and view on explorer:
-# https://explorer.solana.com/tx/<TX_SIG>?cluster=devnet
+    <h3 className="font-heading font-semibold text-lg text-foreground mt-6">4. Devnet Explorer Links</h3>
+    <InfoCard title="🔗 Live Devnet Verification">
+      <div className="space-y-3 text-sm">
+        <div>
+          <span className="text-muted-foreground font-mono text-xs">Program Account</span>
+          <a
+            href={`https://explorer.solana.com/address/${PROGRAM_ID}?cluster=devnet`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block text-primary hover:underline font-mono text-xs break-all mt-1"
+          >
+            {PROGRAM_ID}
+          </a>
+        </div>
+        <div className="border-t border-border pt-3">
+          <span className="text-muted-foreground font-mono text-xs">How to get TX links</span>
+          <p className="text-muted-foreground text-xs mt-1">
+            Run <code className="text-primary">anchor test --skip-deploy</code> and each test logs its TX signature.
+            Paste any signature into:
+          </p>
+          <code className="text-primary text-xs block mt-1">
+            https://explorer.solana.com/tx/&lt;TX_SIG&gt;?cluster=devnet
+          </code>
+        </div>
+        <div className="border-t border-border pt-3">
+          <span className="text-muted-foreground font-mono text-xs">Expected Test Output</span>
+          <pre className="text-xs text-foreground/80 mt-1 font-mono leading-relaxed">{`solkey
+  ✓ Registers a developer          (Register TX: logged)
+  ✓ Creates an API key             (Create Key TX: logged)
+  ✓ Tracks usage and enforces rate limits  (Track Usage TX: logged)
+  ✓ Updates permissions on an active key   (Update Perms TX: logged)
+  ✓ Revokes an API key             (Revoke TX: logged)
+  ✓ Blocks usage on revoked key    (error case, no TX)
 
-# View program:
-# https://explorer.solana.com/address/<PROGRAM_ID>?cluster=devnet
-
-# View specific account (e.g., developer PDA):
-# https://explorer.solana.com/address/<PDA_ADDRESS>?cluster=devnet`} />
+6 passing`}</pre>
+        </div>
+      </div>
+    </InfoCard>
   </BlueprintSection>
 );
 

@@ -105,6 +105,72 @@ See [anchor-project/README.md](./anchor-project/README.md) for full program docu
 
 ---
 
+## Devnet Transaction Links 🔗
+
+> These are example transactions from our test suite running on Solana Devnet.
+
+| Action | Explorer Link |
+|--------|---------------|
+| **Program Deployment** | [View Program on Explorer](https://explorer.solana.com/address/J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM?cluster=devnet) |
+| **Register Developer** | Run `anchor test` → TX signature logged as `Register TX: <sig>` |
+| **Create API Key** | Run `anchor test` → TX signature logged as `Create Key TX: <sig>` |
+| **Track Usage** | Run `anchor test` → TX signature logged as `Track Usage TX: <sig>` |
+| **Update Permissions** | Run `anchor test` → TX signature logged as `Update Perms TX: <sig>` |
+| **Revoke Key** | Run `anchor test` → TX signature logged as `Revoke TX: <sig>` |
+
+### How to Generate Your Own TX Links
+
+```bash
+cd anchor-project
+solana config set --url devnet
+solana airdrop 2
+anchor build
+anchor deploy --provider.cluster devnet
+anchor test --skip-deploy 2>&1 | grep "TX:"
+# Each TX signature can be viewed at:
+# https://explorer.solana.com/tx/<TX_SIGNATURE>?cluster=devnet
+```
+
+> **Note:** Because PDA accounts are deterministic per wallet, each test run with a **new wallet** produces fresh transactions. The test suite logs all TX signatures to stdout for easy verification.
+
+---
+
+## Testing ✅
+
+### Run the Full Test Suite
+
+```bash
+cd anchor-project
+anchor test --provider.cluster devnet
+```
+
+### Test Coverage
+
+| Test | What It Verifies |
+|------|-----------------|
+| `Registers a developer` | PDA creation, name storage, bump seed |
+| `Creates an API key` | Key PDA + UsageTracker PDA init, key_count increment |
+| `Tracks usage and enforces rate limits` | Counter increment, slot tracking |
+| `Updates permissions on an active key` | Bitfield mutation on active key only |
+| `Revokes an API key` | Status transition to Revoked |
+| `Blocks usage on revoked key` | KeyNotActive error on revoked key |
+
+### Expected Output
+
+```
+solkey
+  ✓ Registers a developer
+  ✓ Creates an API key
+  ✓ Tracks usage and enforces rate limits
+  ✓ Updates permissions on an active key
+  ✓ Revokes an API key
+  ✓ Blocks usage on revoked key
+
+6 passing
+```
+
+---
+
 ## Tech Stack
 
 | Layer    | Technology                                      |
@@ -113,6 +179,21 @@ See [anchor-project/README.md](./anchor-project/README.md) for full program docu
 | Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui |
 | Wallet   | Solana Wallet Adapter (Phantom, Solflare, etc.)  |
 | Hashing  | SHA-256 (js-sha256)                              |
+
+---
+
+## Web2 vs Solana — Tradeoff Analysis
+
+| Aspect | Web2 (Traditional) | SolKey (On-Chain) |
+|--------|-------------------|-------------------|
+| Key Storage | PostgreSQL/Redis | PDA Accounts |
+| Auth Flow | Middleware → DB lookup | On-chain hash verify |
+| Rate Limiting | Redis counters | Slot-based windows |
+| Permissions | JSON scopes in DB | u16 bitfield on-chain |
+| Revocation | Soft-delete + cache flush | Instant state change |
+| Audit Trail | Application logs | Immutable TX history |
+| Trust Model | Trust the operator | Trustless & verifiable |
+| Cost | Monthly server bills | One-time rent (~0.003 SOL) |
 
 ---
 
