@@ -64,16 +64,62 @@ const Demo = () => {
         </div>
 
         {!connected ? (
-          <div className="rounded-lg border border-border bg-card p-12 text-center">
-            <p className="text-2xl mb-3">🔌</p>
-            <h2 className="font-heading font-semibold text-xl text-foreground mb-2">Connect Your Wallet</h2>
-            <p className="text-muted-foreground text-sm mb-6">
-              Connect a Solana wallet with Devnet SOL to start interacting with the on-chain program.
-            </p>
-            <WalletMultiButton className="!bg-primary !text-primary-foreground !rounded-md !font-semibold !mx-auto" />
-            <p className="text-xs text-muted-foreground mt-4 font-mono">
-              Need Devnet SOL? → <a href="https://faucet.solana.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">faucet.solana.com</a>
-            </p>
+          <div className="space-y-6">
+            {/* Setup Guide */}
+            <div className="rounded-lg border border-border bg-card p-6 md:p-8">
+              <h2 className="font-heading font-semibold text-xl text-foreground mb-1">🛠️ Setup Guide</h2>
+              <p className="text-muted-foreground text-sm mb-6">Follow these steps to start testing SolKey on Devnet — no real SOL needed.</p>
+
+              <div className="grid gap-4">
+                {/* Step 1 */}
+                <div className="flex gap-4 items-start rounded-md border border-border bg-muted/50 p-4">
+                  <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/15 text-primary font-bold text-sm flex items-center justify-center font-mono">1</span>
+                  <div>
+                    <h3 className="font-semibold text-foreground text-sm mb-1">Install a Solana Wallet</h3>
+                    <p className="text-muted-foreground text-xs mb-2">Download Phantom or Solflare browser extension and create a wallet.</p>
+                    <div className="flex flex-wrap gap-2">
+                      <a href="https://phantom.app/download" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-mono text-primary hover:underline">👻 Phantom ↗</a>
+                      <a href="https://solflare.com/download" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-mono text-primary hover:underline">🔥 Solflare ↗</a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Step 2 */}
+                <div className="flex gap-4 items-start rounded-md border border-border bg-muted/50 p-4">
+                  <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/15 text-primary font-bold text-sm flex items-center justify-center font-mono">2</span>
+                  <div>
+                    <h3 className="font-semibold text-foreground text-sm mb-1">Switch to Devnet</h3>
+                    <p className="text-muted-foreground text-xs">
+                      <strong>Phantom:</strong> Settings → Developer Settings → Enable Testnet Mode → select <code className="text-primary">Devnet</code><br />
+                      <strong>Solflare:</strong> Settings → General → Network → select <code className="text-primary">Devnet</code>
+                    </p>
+                  </div>
+                </div>
+
+                {/* Step 3 */}
+                <div className="flex gap-4 items-start rounded-md border border-border bg-muted/50 p-4">
+                  <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/15 text-primary font-bold text-sm flex items-center justify-center font-mono">3</span>
+                  <div>
+                    <h3 className="font-semibold text-foreground text-sm mb-1">Get Free Devnet SOL</h3>
+                    <p className="text-muted-foreground text-xs mb-2">Airdrop free SOL to your wallet — you need ~0.1 SOL to run all demo actions.</p>
+                    <div className="flex flex-wrap gap-2">
+                      <a href="https://faucet.solana.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-mono text-primary hover:underline">🚰 faucet.solana.com ↗</a>
+                    </div>
+                    <p className="text-muted-foreground text-xs mt-1.5 font-mono">Or via CLI: <code className="text-primary">solana airdrop 2</code></p>
+                  </div>
+                </div>
+
+                {/* Step 4 */}
+                <div className="flex gap-4 items-start rounded-md border border-border bg-muted/50 p-4">
+                  <span className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/15 text-primary font-bold text-sm flex items-center justify-center font-mono">4</span>
+                  <div>
+                    <h3 className="font-semibold text-foreground text-sm mb-1">Connect & Start Testing</h3>
+                    <p className="text-muted-foreground text-xs mb-3">Click the button below to connect your wallet, then follow the 4-step lifecycle.</p>
+                    <WalletMultiButton className="!bg-primary !text-primary-foreground !rounded-md !font-semibold !text-sm !h-9" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         ) : (
           <>
