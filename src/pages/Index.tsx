@@ -11,6 +11,7 @@ import Section07 from "@/components/sections/Section07";
 import Section08 from "@/components/sections/Section08";
 import Section09 from "@/components/sections/Section09";
 import Section10 from "@/components/sections/Section10";
+import Section11 from "@/components/sections/Section11";
 
 const Index = () => {
   const [activeSection, setActiveSection] = useState("overview");
@@ -102,7 +103,7 @@ const Index = () => {
             </a>
           </div>
           <div className="font-mono text-xs text-muted-foreground flex gap-4 mt-4">
-            <span>10 sections</span>
+            <span>11 sections</span>
             <span className="text-border">•</span>
             <span>~300 bytes total account rent</span>
             <span className="text-border">•</span>
@@ -124,6 +125,7 @@ const Index = () => {
         <Section08 />
         <Section09 />
         <Section10 />
+        <Section11 />
 
         {/* Footer */}
         <footer className="text-center py-12 text-muted-foreground text-sm font-mono">

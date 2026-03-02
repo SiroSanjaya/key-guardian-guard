@@ -7,6 +7,7 @@ import CreateApiKey from "@/components/demo/CreateApiKey";
 import TrackUsage from "@/components/demo/TrackUsage";
 import RevokeKey from "@/components/demo/RevokeKey";
 import TxHistory, { TxRecord } from "@/components/demo/TxHistory";
+import CostCalculator from "@/components/demo/CostCalculator";
 import { NETWORK } from "@/lib/solana-config";
 
 const Demo = () => {
@@ -96,6 +97,11 @@ const Demo = () => {
               <CreateApiKey onTx={addTx} />
               <TrackUsage onTx={addTx} />
               <RevokeKey onTx={addTx} />
+            </div>
+
+            {/* Cost Calculator */}
+            <div className="mb-10">
+              <CostCalculator />
             </div>
 
             {/* Transaction History */}
