@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, type Easing } from "framer-motion";
+import solkeyPreview from "@/assets/solkey-demo-preview.jpg";
 import { SideNav, sections } from "@/components/SideNav";
 import Section01 from "@/components/sections/Section01";
 import Section02 from "@/components/sections/Section02";
@@ -129,6 +130,16 @@ const Index = () => {
                 </motion.div>
               ))}
             </div>
+          </motion.div>
+
+          {/* Demo Preview Image */}
+          <motion.div variants={scaleIn} className="rounded-lg border border-border overflow-hidden mb-8 glow-green">
+            <img
+              src={solkeyPreview}
+              alt="SolKey Demo — On-Chain API Key Management workflow showing Register Developer, Create API Key, and Revoke steps"
+              className="w-full h-auto"
+              loading="eager"
+            />
           </motion.div>
 
           <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
