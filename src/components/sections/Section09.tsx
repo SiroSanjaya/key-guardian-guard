@@ -47,7 +47,7 @@ export async function validateApiKey(
 
   // Deserialize and validate
   const program = /* ... anchor program instance ... */;
-  const keyAccount = await program.account.apiKeyAccount.fetch(apiKeyPda);
+  const keyAccount = await program.account.apiKey.fetch(apiKeyPda);
 
   const hashMatch = Buffer.from(keyAccount.keyHash)
     .equals(Buffer.from(keyHash, "hex"));

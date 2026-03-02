@@ -12,6 +12,7 @@ const Section07 = () => (
           <tr className="border-b border-border/50"><td className="py-2">Create API key</td><td>Key PDA + tracker created, key_count++</td><td>Wrong authority → Unauthorized</td></tr>
           <tr className="border-b border-border/50"><td className="py-2">Track usage (within limit)</td><td>Counter increments</td><td>Revoked key → KeyNotActive</td></tr>
           <tr className="border-b border-border/50"><td className="py-2">Track usage (over limit)</td><td>RateLimitExceeded error</td><td>N/A — this IS the failure</td></tr>
+          <tr className="border-b border-border/50"><td className="py-2">Update permissions</td><td>Permissions bitfield updated</td><td>Revoked key → KeyNotActive</td></tr>
           <tr className="border-b border-border/50"><td className="py-2">Window reset</td><td>Counter resets after slots elapse</td><td>Premature reset → still limited</td></tr>
           <tr><td className="py-2">Revoke key</td><td>Status → Revoked, usage blocked</td><td>Double revoke → AlreadyRevoked</td></tr>
         </tbody>
@@ -48,9 +49,10 @@ describe("solkey", () => {
       .accounts({ developer: developerPda, authority: authority.publicKey })
       .rpc();
 
-    const dev = await program.account.developerAccount.fetch(developerPda);
+    const dev = await program.account.developer.fetch(developerPda);
     expect(dev.name).to.equal("Alice Labs");
     expect(dev.keyCount).to.equal(0);
+    expect(dev.bump).to.be.greaterThan(0);
   });
 
   it("Creates an API key with usage tracker", async () => {
@@ -73,20 +75,38 @@ describe("solkey", () => {
       })
       .rpc();
 
-    const key = await program.account.apiKeyAccount.fetch(apiKeyPda);
+    const key = await program.account.apiKey.fetch(apiKeyPda);
     expect(key.name).to.equal("Production Key");
     expect(key.rateLimit).to.equal(100);
+    expect(JSON.stringify(key.status)).to.include("active");
   });
 
   it("Tracks usage and enforces rate limits", async () => {
-    // Use key once
     await program.methods.trackUsage()
-      .accounts({ apiKey: apiKeyPda, usageTracker: usageTrackerPda })
+      .accounts({
+        apiKey: apiKeyPda,
+        usageTracker: usageTrackerPda,
+        authority: authority.publicKey,
+      })
       .rpc();
 
     const tracker = await program.account.usageTracker.fetch(usageTrackerPda);
     expect(tracker.requestCount).to.equal(1);
     expect(tracker.totalRequests.toNumber()).to.equal(1);
+    expect(tracker.lastUsedSlot.toNumber()).to.be.greaterThan(0);
+  });
+
+  it("Updates permissions on an active key", async () => {
+    await program.methods.updatePermissions(0x0F)
+      .accounts({
+        developer: developerPda,
+        apiKey: apiKeyPda,
+        authority: authority.publicKey,
+      })
+      .rpc();
+
+    const key = await program.account.apiKey.fetch(apiKeyPda);
+    expect(key.permissions).to.equal(0x0F);
   });
 
   it("Revokes a key and blocks further usage", async () => {
@@ -98,13 +118,17 @@ describe("solkey", () => {
       })
       .rpc();
 
-    const key = await program.account.apiKeyAccount.fetch(apiKeyPda);
+    const key = await program.account.apiKey.fetch(apiKeyPda);
     expect(JSON.stringify(key.status)).to.include("revoked");
 
     // Attempt usage on revoked key should fail
     try {
       await program.methods.trackUsage()
-        .accounts({ apiKey: apiKeyPda, usageTracker: usageTrackerPda })
+        .accounts({
+          apiKey: apiKeyPda,
+          usageTracker: usageTrackerPda,
+          authority: authority.publicKey,
+        })
         .rpc();
       expect.fail("Should have thrown");
     } catch (e) {

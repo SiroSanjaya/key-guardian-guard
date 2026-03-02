@@ -2,6 +2,22 @@
 
 On-chain API Key Management System for Solana.
 
+## Project Structure
+
+```
+programs/solkey/src/
+├── lib.rs              # Program entry point
+├── state.rs            # Account structs & enums
+├── errors.rs           # Custom error codes
+└── instructions/
+    ├── mod.rs           # Module exports
+    ├── init_developer.rs
+    ├── create_key.rs
+    ├── track_usage.rs
+    ├── update_perms.rs
+    └── revoke_key.rs
+```
+
 ## Quick Start
 
 ```bash
@@ -37,6 +53,7 @@ anchor test --skip-deploy
 | `initialize_developer` | Register developer PDA                   |
 | `create_api_key`       | Create API key with perms & rate limits  |
 | `track_usage`          | Record usage, enforce rate limits        |
+| `update_permissions`   | Update permission bitfield on active key |
 | `revoke_api_key`       | Permanently disable an API key           |
 
 ## Account Model
@@ -46,3 +63,11 @@ Developer PDA ──┬── API Key PDA #0 ── Usage Tracker PDA
                 ├── API Key PDA #1 ── Usage Tracker PDA
                 └── API Key PDA #N ── Usage Tracker PDA
 ```
+
+## Key Features
+
+- **KeyStatus enum**: Active → Suspended → Revoked → Expired
+- **Bump seeds stored**: All PDAs store their bump for efficient recomputation
+- **last_used_slot**: Track the last slot each key was used
+- **Permission bitfield**: u16 flags (READ, WRITE, DELETE, ADMIN, TRANSFER)
+- **Slot-based rate limiting**: Trustless, on-chain rate enforcement

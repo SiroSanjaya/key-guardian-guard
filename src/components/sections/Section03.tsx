@@ -37,11 +37,11 @@ const Section03 = () => (
 
     <h3 className="font-heading font-semibold text-lg text-foreground mt-6">Derivation Summary</h3>
     <CodeBlock language="text" title="All PDA Seeds" code={`
-Account            | Seeds                                          | Bump
-───────────────────|────────────────────────────────────────────────|──────
-DeveloperAccount   | "developer" + wallet_pubkey                   | stored
-ApiKeyAccount      | "api_key" + developer_pda + key_index (u16)   | stored
-UsageTracker       | "usage" + api_key_pda                         | stored
+Account          | Seeds                                          | Bump
+─────────────────|────────────────────────────────────────────────|──────
+Developer        | "developer" + wallet_pubkey                   | stored
+ApiKey           | "api_key" + developer_pda + key_index (u16)   | stored
+UsageTracker     | "usage" + api_key_pda                         | stored
     `} />
   </BlueprintSection>
 );
