@@ -44,30 +44,71 @@ const Index = () => {
           <div className="flex items-center gap-3 mb-4">
             <span className="font-mono text-xs bg-primary/15 text-primary px-3 py-1 rounded-full">Solana Hackathon</span>
             <span className="font-mono text-xs bg-accent/15 text-accent px-3 py-1 rounded-full">Anchor Framework</span>
+            <span className="font-mono text-xs bg-destructive/15 text-destructive px-3 py-1 rounded-full">Devnet Live</span>
           </div>
           <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl leading-tight mb-4">
             <span className="gradient-text-accent">SolKey</span>
             <br />
             <span className="text-foreground">On-Chain API Key Management</span>
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
+          <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed mb-8">
             A production-grade system that replaces Web2 backend API authentication infrastructure with trustless, 
             transparent, on-chain Rust programs on Solana. Rate limiting, permissions, revocation — all verifiable.
           </p>
-          <div className="flex items-center gap-4 mt-6">
+
+          {/* Web2 vs Solana Comparison */}
+          <div className="rounded-lg border border-border bg-card overflow-hidden mb-8">
+            <div className="px-4 py-3 border-b border-border bg-muted/30">
+              <h3 className="font-heading font-semibold text-sm text-foreground">⚡ Why On-Chain? — Web2 vs SolKey</h3>
+            </div>
+            <div className="grid grid-cols-3 text-xs font-mono">
+              <div className="px-4 py-2.5 border-b border-border text-muted-foreground font-semibold">Feature</div>
+              <div className="px-4 py-2.5 border-b border-l border-border text-destructive/80 font-semibold">Web2 (Traditional)</div>
+              <div className="px-4 py-2.5 border-b border-l border-border text-primary font-semibold">SolKey (On-Chain)</div>
+              
+              {[
+                ["Key Storage", "PostgreSQL/Redis", "PDA Accounts"],
+                ["Auth Flow", "Middleware → DB lookup", "On-chain hash verify"],
+                ["Rate Limiting", "Redis counters", "Slot-based windows"],
+                ["Permissions", "JSON scopes in DB", "u16 bitfield on-chain"],
+                ["Revocation", "Soft-delete + cache flush", "Instant state change"],
+                ["Audit Trail", "Application logs", "Immutable TX history"],
+                ["Trust Model", "Trust the operator", "Trustless & verifiable"],
+                ["Downtime Risk", "Server/DB failures", "Solana uptime (99.9%)"],
+              ].map(([feature, web2, solana], i) => (
+                <div key={i} className="contents">
+                  <div className="px-4 py-2 border-b border-border text-foreground">{feature}</div>
+                  <div className="px-4 py-2 border-b border-l border-border text-muted-foreground">{web2}</div>
+                  <div className="px-4 py-2 border-b border-l border-border text-primary/90">{solana}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4">
             <Link
               to="/demo"
               className="px-6 py-2.5 rounded-md bg-primary text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity"
             >
               🚀 Try Interactive Demo
             </Link>
-            <div className="font-mono text-xs text-muted-foreground flex gap-4">
-              <span>10 sections</span>
-              <span className="text-border">•</span>
-              <span>~300 bytes total account rent</span>
-              <span className="text-border">•</span>
-              <span>6 instructions</span>
-            </div>
+            <a
+              href={`https://explorer.solana.com/address/J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM?cluster=devnet`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-2.5 rounded-md border border-primary/30 text-primary font-semibold text-sm hover:bg-primary/10 transition-colors"
+            >
+              🔍 View Program on Explorer
+            </a>
+          </div>
+          <div className="font-mono text-xs text-muted-foreground flex gap-4 mt-4">
+            <span>10 sections</span>
+            <span className="text-border">•</span>
+            <span>~300 bytes total account rent</span>
+            <span className="text-border">•</span>
+            <span>6 instructions</span>
+            <span className="text-border">•</span>
+            <span>Program ID: J5rjj...HGBMs</span>
           </div>
           <div className="section-divider mt-10" />
         </header>

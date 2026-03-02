@@ -57,10 +57,18 @@ const CreateApiKey = ({ onTx }: Props) => {
         PROGRAM_ID
       );
 
-      // We need to know the key_count. For demo, assume 0 if first key.
-      // In production, you'd fetch the developer account first.
+      // Fetch developer account to get current key_count
+      const devAccountInfo = await connection.getAccountInfo(developerPda);
+      let keyCount = 0;
+      if (devAccountInfo && devAccountInfo.data.length >= 8 + 32 + 4 + 32 + 2) {
+        // Layout: 8 (discriminator) + 32 (authority) + 4 (name_len) + name_bytes + 2 (key_count)
+        const nameLen = devAccountInfo.data.readUInt32LE(40);
+        const keyCountOffset = 44 + nameLen;
+        keyCount = devAccountInfo.data.readUInt16LE(keyCountOffset);
+      }
+
       const keyIndexBuffer = Buffer.alloc(2);
-      keyIndexBuffer.writeUInt16LE(0, 0);
+      keyIndexBuffer.writeUInt16LE(keyCount, 0);
 
       const [apiKeyPda] = PublicKey.findProgramAddressSync(
         [Buffer.from("api_key"), developerPda.toBuffer(), keyIndexBuffer],

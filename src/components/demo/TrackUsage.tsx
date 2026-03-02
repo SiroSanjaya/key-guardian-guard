@@ -54,6 +54,7 @@ const TrackUsage = ({ onTx }: Props) => {
         keys: [
           { pubkey: apiKeyPda, isSigner: false, isWritable: false },
           { pubkey: usageTrackerPda, isSigner: false, isWritable: true },
+          { pubkey: publicKey, isSigner: true, isWritable: false },
         ],
         programId: PROGRAM_ID,
         data: discriminator,
