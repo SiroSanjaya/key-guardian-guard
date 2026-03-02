@@ -48,7 +48,7 @@ const Section06 = () => (
       <ul className="list-disc list-inside space-y-2">
         <li>Precise space calculations: no over-allocation (saves SOL)</li>
         <li>String fields capped at 32 bytes — enforced at instruction level</li>
-        <li>Usage tracker is compact (69 bytes) — one per key, not per request</li>
+        <li>Usage tracker is compact (69 bytes) — one per key, includes <code>last_used_slot</code> for audit</li>
         <li>Future: closed/revoked keys could be closed to reclaim rent via <code>close = authority</code></li>
       </ul>
     </InfoCard>
