@@ -39,10 +39,27 @@ const Demo = () => {
           <h1 className="font-heading font-bold text-3xl md:text-4xl text-foreground mb-2">
             <span className="gradient-text-accent">Live Demo</span> — Devnet Client
           </h1>
-          <p className="text-muted-foreground max-w-2xl">
+          <p className="text-muted-foreground max-w-2xl mb-4">
             Connect your Phantom or Solflare wallet to interact with the SolKey program deployed on Devnet. 
             Every action creates a real on-chain transaction.
           </p>
+          <div className="flex flex-wrap gap-2 text-xs font-mono">
+            <span className="px-2 py-1 rounded bg-muted border border-border text-muted-foreground">Step 1: Register Developer</span>
+            <span className="text-muted-foreground">→</span>
+            <span className="px-2 py-1 rounded bg-muted border border-border text-muted-foreground">Step 2: Create API Key</span>
+            <span className="text-muted-foreground">→</span>
+            <span className="px-2 py-1 rounded bg-muted border border-border text-muted-foreground">Step 3: Track Usage</span>
+            <span className="text-muted-foreground">→</span>
+            <span className="px-2 py-1 rounded bg-muted border border-border text-muted-foreground">Step 4: Revoke Key</span>
+          </div>
+          <a
+            href={`https://explorer.solana.com/address/J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM?cluster=devnet`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block mt-4 text-xs font-mono text-primary hover:underline"
+          >
+            📋 Program: J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM ↗
+          </a>
         </div>
 
         {!connected ? (
