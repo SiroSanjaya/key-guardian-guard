@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
+import ThemeToggle from "./ThemeToggle";
 
 interface Section {
   id: string;
@@ -59,6 +60,10 @@ const SideNav = ({ activeSection }: SideNavProps) => {
           <p className="text-xs text-muted-foreground mt-1 font-mono">On-Chain API Key Mgmt</p>
         </div>
         <NavList activeSection={activeSection} />
+        <div className="mt-6 pt-4 border-t border-sidebar-border flex items-center gap-2">
+          <ThemeToggle />
+          <span className="text-xs text-muted-foreground font-mono">Theme</span>
+        </div>
       </nav>
 
       {/* Mobile header + sheet */}
@@ -76,7 +81,8 @@ const SideNav = ({ activeSection }: SideNavProps) => {
           </SheetContent>
         </Sheet>
         <h2 className="font-heading font-bold text-sm gradient-text">SolKey</h2>
-        <span className="font-mono text-xs text-muted-foreground">#{activeSection}</span>
+        <span className="font-mono text-xs text-muted-foreground flex-1">#{activeSection}</span>
+        <ThemeToggle />
       </div>
     </>
   );
