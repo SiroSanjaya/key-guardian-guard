@@ -17,6 +17,7 @@ const sections: Section[] = [
   { id: "deploy", number: "08", title: "Deployment Flow" },
   { id: "client", number: "09", title: "Client UX" },
   { id: "judging", number: "10", title: "Judging Optimization" },
+  { id: "tradeoffs", number: "11", title: "Tradeoff Analysis" },
 ];
 
 interface SideNavProps {
