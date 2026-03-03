@@ -128,11 +128,20 @@ CREATE → ACTIVE → USAGE TRACK → RATE LIMIT CHECK → REVOKED
 
 | Instruction | TX Signature | Explorer Link |
 |-------------|-------------|---------------|
-| **Register Developer** | `PASTE_REGISTER_TX_SIG_HERE` | [View on Explorer](https://explorer.solana.com/tx/PASTE_REGISTER_TX_SIG_HERE?cluster=devnet) |
-| **Create API Key** | `PASTE_CREATE_KEY_TX_SIG_HERE` | [View on Explorer](https://explorer.solana.com/tx/PASTE_CREATE_KEY_TX_SIG_HERE?cluster=devnet) |
-| **Track Usage** | `PASTE_TRACK_USAGE_TX_SIG_HERE` | [View on Explorer](https://explorer.solana.com/tx/PASTE_TRACK_USAGE_TX_SIG_HERE?cluster=devnet) |
-| **Update Permissions** | `PASTE_UPDATE_PERMS_TX_SIG_HERE` | [View on Explorer](https://explorer.solana.com/tx/PASTE_UPDATE_PERMS_TX_SIG_HERE?cluster=devnet) |
-| **Revoke Key** | `PASTE_REVOKE_TX_SIG_HERE` | [View on Explorer](https://explorer.solana.com/tx/PASTE_REVOKE_TX_SIG_HERE?cluster=devnet) |
+| **Register Developer** | `<SIG>` | [View on Explorer](https://explorer.solana.com/tx/<SIG>?cluster=devnet) |
+| **Create API Key** | `<SIG>` | [View on Explorer](https://explorer.solana.com/tx/<SIG>?cluster=devnet) |
+| **Track Usage** | `<SIG>` | [View on Explorer](https://explorer.solana.com/tx/<SIG>?cluster=devnet) |
+| **Update Permissions** | `<SIG>` | [View on Explorer](https://explorer.solana.com/tx/<SIG>?cluster=devnet) |
+| **Revoke Key** | `<SIG>` | [View on Explorer](https://explorer.solana.com/tx/<SIG>?cluster=devnet) |
+
+<!-- 
+  ✏️ CARA ISI:
+  1. Jalankan: anchor test --provider.cluster devnet
+  2. Copy TX signature dari output (contoh: 5UjK3xYz...)  
+  3. Replace <SIG> di atas dengan signature yang sesuai
+  4. Contoh hasil jadi:
+     | **Register Developer** | `5UjK3xYzAbCdEf...` | [View on Explorer](https://explorer.solana.com/tx/5UjK3xYzAbCdEf...?cluster=devnet) |
+-->
 
 ### How to Generate TX Links
 
