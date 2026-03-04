@@ -1,5 +1,5 @@
 use anchor_lang::prelude::*;
-use crate::state::Developer;
+use crate::state::{Developer, DeveloperRegistered};
 use crate::errors::SolKeyError;
 
 #[derive(Accounts)]
@@ -24,10 +24,16 @@ pub fn handler(ctx: Context<InitializeDeveloper>, name: String) -> Result<()> {
 
     let dev = &mut ctx.accounts.developer;
     dev.authority = ctx.accounts.authority.key();
-    dev.name = name;
+    dev.name = name.clone();
     dev.key_count = 0;
     dev.created_at = Clock::get()?.unix_timestamp;
     dev.bump = ctx.bumps.developer;
+
+    emit!(DeveloperRegistered {
+        developer: dev.key(),
+        authority: ctx.accounts.authority.key(),
+        name,
+    });
 
     msg!("Developer registered: {}", dev.name);
     Ok(())

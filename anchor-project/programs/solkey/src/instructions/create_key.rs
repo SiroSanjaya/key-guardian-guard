@@ -80,6 +80,15 @@ pub fn handler(
     // Increment developer key count
     developer.key_count = developer.key_count.checked_add(1).unwrap();
 
+    emit!(ApiKeyCreated {
+        api_key: api_key.key(),
+        developer: developer.key(),
+        name: api_key.name.clone(),
+        permissions,
+        rate_limit,
+        key_index: api_key.key_index,
+    });
+
     msg!(
         "API Key created: {} [perms: {:016b}, rate: {}/{}slots]",
         api_key.name, permissions, rate_limit, rate_window_slots
