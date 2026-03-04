@@ -29,6 +29,12 @@ pub fn handler(ctx: Context<RevokeApiKey>) -> Result<()> {
     );
     api_key.status = KeyStatus::Revoked;
 
+    emit!(ApiKeyRevoked {
+        api_key: api_key.key(),
+        developer: ctx.accounts.developer.key(),
+        name: api_key.name.clone(),
+    });
+
     msg!("API Key revoked: {}", api_key.name);
     Ok(())
 }

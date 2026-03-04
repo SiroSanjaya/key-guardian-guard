@@ -50,4 +50,9 @@ pub mod solkey {
     pub fn revoke_api_key(ctx: Context<RevokeApiKey>) -> Result<()> {
         instructions::revoke_key::handler(ctx)
     }
+
+    /// Close a revoked API key and reclaim rent
+    pub fn close_api_key(ctx: Context<CloseApiKey>) -> Result<()> {
+        instructions::close_key::handler(ctx)
+    }
 }

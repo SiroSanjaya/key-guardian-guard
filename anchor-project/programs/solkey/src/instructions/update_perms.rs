@@ -25,8 +25,15 @@ pub struct UpdatePermissions<'info> {
 
 pub fn handler(ctx: Context<UpdatePermissions>, new_permissions: u16) -> Result<()> {
     let api_key = &mut ctx.accounts.api_key;
+    let old_permissions = api_key.permissions;
     api_key.permissions = new_permissions;
 
-    msg!("Permissions updated: {:016b}", new_permissions);
+    emit!(PermissionsUpdated {
+        api_key: api_key.key(),
+        old_permissions,
+        new_permissions,
+    });
+
+    msg!("Permissions updated: {:016b} -> {:016b}", old_permissions, new_permissions);
     Ok(())
 }

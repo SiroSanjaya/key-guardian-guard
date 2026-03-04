@@ -52,6 +52,13 @@ pub fn handler(ctx: Context<TrackUsage>) -> Result<()> {
     usage.total_requests = usage.total_requests.checked_add(1).unwrap();
     usage.last_used_slot = current_slot;
 
+    emit!(UsageTracked {
+        api_key: api_key.key(),
+        request_count: usage.request_count,
+        total_requests: usage.total_requests,
+        slot: current_slot,
+    });
+
     msg!(
         "Usage tracked: {}/{} in window (total: {})",
         usage.request_count, api_key.rate_limit, usage.total_requests

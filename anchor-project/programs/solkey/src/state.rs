@@ -55,3 +55,53 @@ pub mod permissions {
     pub const ADMIN: u16      = 0b0000_1000;
     pub const TRANSFER: u16   = 0b0001_0000;
 }
+
+// ── Events ──────────────────────────────────────────────
+
+use anchor_lang::prelude::*;
+
+#[event]
+pub struct DeveloperRegistered {
+    pub developer: Pubkey,
+    pub authority: Pubkey,
+    pub name: String,
+}
+
+#[event]
+pub struct ApiKeyCreated {
+    pub api_key: Pubkey,
+    pub developer: Pubkey,
+    pub name: String,
+    pub permissions: u16,
+    pub rate_limit: u32,
+    pub key_index: u16,
+}
+
+#[event]
+pub struct UsageTracked {
+    pub api_key: Pubkey,
+    pub request_count: u32,
+    pub total_requests: u64,
+    pub slot: u64,
+}
+
+#[event]
+pub struct PermissionsUpdated {
+    pub api_key: Pubkey,
+    pub old_permissions: u16,
+    pub new_permissions: u16,
+}
+
+#[event]
+pub struct ApiKeyRevoked {
+    pub api_key: Pubkey,
+    pub developer: Pubkey,
+    pub name: String,
+}
+
+#[event]
+pub struct ApiKeyClosed {
+    pub api_key: Pubkey,
+    pub developer: Pubkey,
+    pub rent_reclaimed: u64,
+}
