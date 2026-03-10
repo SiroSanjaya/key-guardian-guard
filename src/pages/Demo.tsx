@@ -54,12 +54,12 @@ const Demo = () => {
             <span className="px-2 py-1 rounded bg-muted border border-border text-muted-foreground">Step 4: Revoke Key</span>
           </div>
           <a
-            href={`https://explorer.solana.com/address/J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM?cluster=devnet`}
+            href={`https://explorer.solana.com/address/3ZsEJhkZViMSXiQqYoG6pNzb5o2gKP66iLhxyPbBjuNH?cluster=devnet`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block mt-4 text-xs font-mono text-primary hover:underline"
           >
-            📋 Program: J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM ↗
+            📋 Program: 3ZsEJhkZViMSXiQqYoG6pNzb5o2gKP66iLhxyPbBjuNH ↗
           </a>
         </div>
 

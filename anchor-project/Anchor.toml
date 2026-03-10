@@ -1,13 +1,12 @@
 [toolchain]
+anchor_version = "0.32.1"
 
 [features]
-seeds = false
+resolution = true
 skip-lint = false
 
 [programs.devnet]
-solkey = "J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM"
-# ⬆️ GANTI setelah anchor build:
-# solana-keygen pubkey target/deploy/solkey-keypair.json
+solkey = "3ZsEJhkZViMSXiQqYoG6pNzb5o2gKP66iLhxyPbBjuNH"
 
 [registry]
 url = "https://api.apr.dev"

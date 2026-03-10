@@ -1,0 +1,906 @@
+{
+  "address": "3ZsEJhkZViMSXiQqYoG6pNzb5o2gKP66iLhxyPbBjuNH",
+  "metadata": {
+    "name": "solkey",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "On-chain API Key Management System for Solana"
+  },
+  "instructions": [
+    {
+      "name": "close_api_key",
+      "docs": [
+        "Close a revoked API key and reclaim rent"
+      ],
+      "discriminator": [
+        23,
+        150,
+        32,
+        107,
+        194,
+        98,
+        36,
+        209
+      ],
+      "accounts": [
+        {
+          "name": "developer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  118,
+                  101,
+                  108,
+                  111,
+                  112,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "api_key",
+          "writable": true,
+          "relations": [
+            "usage_tracker"
+          ]
+        },
+        {
+          "name": "usage_tracker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  97,
+                  103,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "api_key"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "developer"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_api_key",
+      "docs": [
+        "Create a new API key with permissions and rate limits"
+      ],
+      "discriminator": [
+        239,
+        195,
+        250,
+        230,
+        153,
+        63,
+        174,
+        174
+      ],
+      "accounts": [
+        {
+          "name": "developer",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  118,
+                  101,
+                  108,
+                  111,
+                  112,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "api_key",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  112,
+                  105,
+                  95,
+                  107,
+                  101,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "developer"
+              },
+              {
+                "kind": "account",
+                "path": "developer.key_count",
+                "account": "Developer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "usage_tracker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  97,
+                  103,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "api_key"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "developer"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "key_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "rate_limit",
+          "type": "u32"
+        },
+        {
+          "name": "rate_window_slots",
+          "type": "u64"
+        },
+        {
+          "name": "permissions",
+          "type": "u16"
+        },
+        {
+          "name": "expires_at",
+          "type": {
+            "option": "i64"
+          }
+        }
+      ]
+    },
+    {
+      "name": "initialize_developer",
+      "docs": [
+        "Register a new developer account (PDA)"
+      ],
+      "discriminator": [
+        222,
+        26,
+        93,
+        220,
+        36,
+        178,
+        243,
+        118
+      ],
+      "accounts": [
+        {
+          "name": "developer",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  118,
+                  101,
+                  108,
+                  111,
+                  112,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "revoke_api_key",
+      "docs": [
+        "Revoke an API key permanently"
+      ],
+      "discriminator": [
+        243,
+        12,
+        2,
+        136,
+        215,
+        55,
+        213,
+        183
+      ],
+      "accounts": [
+        {
+          "name": "developer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  118,
+                  101,
+                  108,
+                  111,
+                  112,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "api_key",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "developer"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "track_usage",
+      "docs": [
+        "Track API usage and enforce rate limits"
+      ],
+      "discriminator": [
+        51,
+        9,
+        214,
+        2,
+        154,
+        176,
+        79,
+        148
+      ],
+      "accounts": [
+        {
+          "name": "api_key",
+          "relations": [
+            "usage_tracker"
+          ]
+        },
+        {
+          "name": "usage_tracker",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  115,
+                  97,
+                  103,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "api_key"
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "update_permissions",
+      "docs": [
+        "Update permission flags on an active API key"
+      ],
+      "discriminator": [
+        190,
+        35,
+        201,
+        204,
+        193,
+        197,
+        109,
+        69
+      ],
+      "accounts": [
+        {
+          "name": "developer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  101,
+                  118,
+                  101,
+                  108,
+                  111,
+                  112,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "authority"
+              }
+            ]
+          }
+        },
+        {
+          "name": "api_key",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "developer"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "new_permissions",
+          "type": "u16"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ApiKey",
+      "discriminator": [
+        145,
+        206,
+        208,
+        16,
+        27,
+        179,
+        228,
+        163
+      ]
+    },
+    {
+      "name": "Developer",
+      "discriminator": [
+        114,
+        120,
+        215,
+        201,
+        25,
+        169,
+        43,
+        173
+      ]
+    },
+    {
+      "name": "UsageTracker",
+      "discriminator": [
+        49,
+        121,
+        145,
+        232,
+        205,
+        60,
+        233,
+        187
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "ApiKeyClosed",
+      "discriminator": [
+        238,
+        126,
+        190,
+        173,
+        178,
+        191,
+        184,
+        238
+      ]
+    },
+    {
+      "name": "ApiKeyCreated",
+      "discriminator": [
+        64,
+        2,
+        19,
+        158,
+        93,
+        200,
+        123,
+        42
+      ]
+    },
+    {
+      "name": "ApiKeyRevoked",
+      "discriminator": [
+        91,
+        214,
+        0,
+        145,
+        95,
+        139,
+        234,
+        194
+      ]
+    },
+    {
+      "name": "DeveloperRegistered",
+      "discriminator": [
+        134,
+        157,
+        231,
+        37,
+        127,
+        89,
+        67,
+        109
+      ]
+    },
+    {
+      "name": "PermissionsUpdated",
+      "discriminator": [
+        55,
+        108,
+        73,
+        30,
+        34,
+        215,
+        188,
+        1
+      ]
+    },
+    {
+      "name": "UsageTracked",
+      "discriminator": [
+        194,
+        151,
+        217,
+        132,
+        147,
+        20,
+        70,
+        213
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "KeyNotActive",
+      "msg": "API key is not in Active status"
+    },
+    {
+      "code": 6001,
+      "name": "RateLimitExceeded",
+      "msg": "Rate limit exceeded for current window"
+    },
+    {
+      "code": 6002,
+      "name": "KeyExpired",
+      "msg": "API key has expired"
+    },
+    {
+      "code": 6003,
+      "name": "Unauthorized",
+      "msg": "Unauthorized: signer does not own this key"
+    },
+    {
+      "code": 6004,
+      "name": "AlreadyRevoked",
+      "msg": "API key is already revoked"
+    },
+    {
+      "code": 6005,
+      "name": "NameTooLong",
+      "msg": "Name exceeds 32 characters"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidPermissions",
+      "msg": "Invalid permission flags"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidRateLimit",
+      "msg": "Rate limit must be greater than 0"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidWindow",
+      "msg": "Rate window must be greater than 0"
+    }
+  ],
+  "types": [
+    {
+      "name": "ApiKey",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "developer",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "key_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "permissions",
+            "type": "u16"
+          },
+          {
+            "name": "rate_limit",
+            "type": "u32"
+          },
+          {
+            "name": "rate_window_slots",
+            "type": "u64"
+          },
+          {
+            "name": "expires_at",
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "KeyStatus"
+              }
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "key_index",
+            "type": "u16"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ApiKeyClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "api_key",
+            "type": "pubkey"
+          },
+          {
+            "name": "developer",
+            "type": "pubkey"
+          },
+          {
+            "name": "rent_reclaimed",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ApiKeyCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "api_key",
+            "type": "pubkey"
+          },
+          {
+            "name": "developer",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "permissions",
+            "type": "u16"
+          },
+          {
+            "name": "rate_limit",
+            "type": "u32"
+          },
+          {
+            "name": "key_index",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ApiKeyRevoked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "api_key",
+            "type": "pubkey"
+          },
+          {
+            "name": "developer",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Developer",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "key_count",
+            "type": "u16"
+          },
+          {
+            "name": "created_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DeveloperRegistered",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "developer",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "KeyStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Suspended"
+          },
+          {
+            "name": "Revoked"
+          },
+          {
+            "name": "Expired"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PermissionsUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "api_key",
+            "type": "pubkey"
+          },
+          {
+            "name": "old_permissions",
+            "type": "u16"
+          },
+          {
+            "name": "new_permissions",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UsageTracked",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "api_key",
+            "type": "pubkey"
+          },
+          {
+            "name": "request_count",
+            "type": "u32"
+          },
+          {
+            "name": "total_requests",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UsageTracker",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "api_key",
+            "type": "pubkey"
+          },
+          {
+            "name": "request_count",
+            "type": "u32"
+          },
+          {
+            "name": "window_start_slot",
+            "type": "u64"
+          },
+          {
+            "name": "total_requests",
+            "type": "u64"
+          },
+          {
+            "name": "last_used_slot",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

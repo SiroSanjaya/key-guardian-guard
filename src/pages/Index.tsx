@@ -150,7 +150,7 @@ const Index = () => {
               🚀 Try Interactive Demo
             </Link>
             <a
-              href={`https://explorer.solana.com/address/J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM?cluster=devnet`}
+              href={`https://explorer.solana.com/address/3ZsEJhkZViMSXiQqYoG6pNzb5o2gKP66iLhxyPbBjuNH?cluster=devnet`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-2.5 rounded-md border border-primary/30 text-primary font-semibold text-sm hover:bg-primary/10 transition-colors text-center"
@@ -165,7 +165,7 @@ const Index = () => {
             <span className="text-border">•</span>
             <span>6 instructions</span>
             <span className="text-border">•</span>
-            <span>Program ID: J5rjj...HGBMs</span>
+            <span>Program ID: 3ZsEJ...BjuNH</span>
           </motion.div>
           <div className="section-divider mt-10" />
         </motion.header>

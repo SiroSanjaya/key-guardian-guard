@@ -7,7 +7,7 @@ const Section04 = () => (
 
     <CodeBlock language="rust" title="lib.rs — Program Module (slim entry point)" code={`use anchor_lang::prelude::*;
 
-declare_id!("J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM");
+declare_id!("3ZsEJhkZViMSXiQqYoG6pNzb5o2gKP66iLhxyPbBjuNH");
 
 pub mod state;
 pub mod errors;

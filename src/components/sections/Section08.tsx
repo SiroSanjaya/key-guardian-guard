@@ -2,7 +2,7 @@ import BlueprintSection from "@/components/BlueprintSection";
 import CodeBlock from "@/components/CodeBlock";
 import { InfoCard } from "@/components/BlueprintParts";
 
-const PROGRAM_ID = "J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM";
+const PROGRAM_ID = "3ZsEJhkZViMSXiQqYoG6pNzb5o2gKP66iLhxyPbBjuNH";
 
 const Section08 = () => (
   <BlueprintSection id="deploy" number="08" title="Deployment Flow (Devnet)">
