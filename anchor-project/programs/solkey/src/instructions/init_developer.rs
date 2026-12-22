@@ -1,6 +1,6 @@
-use anchor_lang::prelude::*;
-use crate::state::{Developer, DeveloperRegistered};
 use crate::errors::SolKeyError;
+use crate::state::{Developer, DeveloperRegistered};
+use anchor_lang::prelude::*;
 
 #[derive(Accounts)]
 pub struct InitializeDeveloper<'info> {
