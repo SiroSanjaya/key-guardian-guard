@@ -1,6 +1,6 @@
-use anchor_lang::prelude::*;
-use crate::state::*;
 use crate::errors::SolKeyError;
+use crate::state::*;
+use anchor_lang::prelude::*;
 
 #[derive(Accounts)]
 pub struct CreateApiKey<'info> {
@@ -91,7 +91,10 @@ pub fn handler(
 
     msg!(
         "API Key created: {} [perms: {:016b}, rate: {}/{}slots]",
-        api_key.name, permissions, rate_limit, rate_window_slots
+        api_key.name,
+        permissions,
+        rate_limit,
+        rate_window_slots
     );
     Ok(())
 }
