@@ -49,11 +49,11 @@ pub enum KeyStatus {
 
 /// Permission bitfield constants
 pub mod permissions {
-    pub const READ: u16       = 0b0000_0001;
-    pub const WRITE: u16      = 0b0000_0010;
-    pub const DELETE: u16     = 0b0000_0100;
-    pub const ADMIN: u16      = 0b0000_1000;
-    pub const TRANSFER: u16   = 0b0001_0000;
+    pub const READ: u16 = 0b0000_0001;
+    pub const WRITE: u16 = 0b0000_0010;
+    pub const DELETE: u16 = 0b0000_0100;
+    pub const ADMIN: u16 = 0b0000_1000;
+    pub const TRANSFER: u16 = 0b0001_0000;
 }
 
 // ── Events ──────────────────────────────────────────────
