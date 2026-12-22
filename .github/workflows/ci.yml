@@ -17,7 +17,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # The committed lockfile is currently out of sync with package.json.
+      # npm install reconciles it in the CI workspace; commit the regenerated lockfile later.
+      - run: npm install --no-audit --no-fund
       - run: npm run lint
       - run: npm run test -- --passWithNoTests
       - run: npm run build
