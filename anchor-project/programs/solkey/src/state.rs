@@ -31,12 +31,12 @@ pub struct ApiKey {
 #[account]
 #[derive(InitSpace)]
 pub struct UsageTracker {
-    pub api_key: Pubkey, // 32
-    pub request_count: u32, // 4
+    pub api_key: Pubkey,        // 32
+    pub request_count: u32,     // 4
     pub window_start_slot: u64, // 8
-    pub total_requests: u64, // 8
-    pub last_used_slot: u64, // 8
-    pub bump: u8, // 1
+    pub total_requests: u64,    // 8
+    pub last_used_slot: u64,    // 8
+    pub bump: u8,               // 1
 }
 
 #[derive(AnchorSerialize, AnchorDeserialize, Clone, PartialEq, Eq, InitSpace)]
