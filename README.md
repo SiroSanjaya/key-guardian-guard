@@ -1,5 +1,7 @@
 # 🔑 SolKey — On-Chain API Key Management for Solana
 
+> **Project status:** Portfolio / Devnet prototype. Do not use real API credentials, production secrets, or production workloads with this project. Smart-contract and security assumptions require independent review before any production use.
+
 > **Hackathon Entry:** "Rebuild Backend Systems as On-Chain Rust Programs" Challenge
 
 [![Deployed on Devnet](https://img.shields.io/badge/Solana-Devnet-blue?logo=solana)](https://explorer.solana.com/address/J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM?cluster=devnet)
