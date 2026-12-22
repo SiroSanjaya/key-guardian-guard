@@ -1,6 +1,6 @@
-use anchor_lang::prelude::*;
-use crate::state::*;
 use crate::errors::SolKeyError;
+use crate::state::*;
+use anchor_lang::prelude::*;
 
 #[derive(Accounts)]
 pub struct UpdatePermissions<'info> {
@@ -34,6 +34,10 @@ pub fn handler(ctx: Context<UpdatePermissions>, new_permissions: u16) -> Result<
         new_permissions,
     });
 
-    msg!("Permissions updated: {:016b} -> {:016b}", old_permissions, new_permissions);
+    msg!(
+        "Permissions updated: {:016b} -> {:016b}",
+        old_permissions,
+        new_permissions
+    );
     Ok(())
 }
