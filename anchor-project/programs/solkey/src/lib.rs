@@ -2,9 +2,9 @@ use anchor_lang::prelude::*;
 
 declare_id!("J5rjjxVQnWgPyt7t7QHKZcbe5fKzirjpZksHpspiHGBM");
 
-pub mod state;
 pub mod errors;
 pub mod instructions;
+pub mod state;
 
 use instructions::*;
 
@@ -28,8 +28,13 @@ pub mod solkey {
         expires_at: Option<i64>,
     ) -> Result<()> {
         instructions::create_key::handler(
-            ctx, name, key_hash, rate_limit,
-            rate_window_slots, permissions, expires_at,
+            ctx,
+            name,
+            key_hash,
+            rate_limit,
+            rate_window_slots,
+            permissions,
+            expires_at,
         )
     }
 
@@ -39,10 +44,7 @@ pub mod solkey {
     }
 
     /// Update permission flags on an active API key
-    pub fn update_permissions(
-        ctx: Context<UpdatePermissions>,
-        new_permissions: u16,
-    ) -> Result<()> {
+    pub fn update_permissions(ctx: Context<UpdatePermissions>, new_permissions: u16) -> Result<()> {
         instructions::update_perms::handler(ctx, new_permissions)
     }
 
