@@ -1,6 +1,6 @@
-use anchor_lang::prelude::*;
-use crate::state::*;
 use crate::errors::SolKeyError;
+use crate::state::*;
+use anchor_lang::prelude::*;
 
 #[derive(Accounts)]
 pub struct TrackUsage<'info> {
@@ -61,7 +61,9 @@ pub fn handler(ctx: Context<TrackUsage>) -> Result<()> {
 
     msg!(
         "Usage tracked: {}/{} in window (total: {})",
-        usage.request_count, api_key.rate_limit, usage.total_requests
+        usage.request_count,
+        api_key.rate_limit,
+        usage.total_requests
     );
     Ok(())
 }
